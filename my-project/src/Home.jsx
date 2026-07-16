@@ -2,12 +2,13 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+// ek static data array lia for features & choose-cards
 const FEATURES = [
   {
     title: "Expense Insights",
     desc: "Understand your spending with detailed insights.",
     img: "https://cdn-icons-png.flaticon.com/512/1161/1161388.png",
-    to: "/insights",
+    to: "/insights",    // jab user click karega to ye path pe jayega
   },
   {
     title: "Automated Budgeting",
@@ -41,6 +42,7 @@ const CHOOSE_CARDS = [
   },
 ];
 
+//array of strings for hero text animation
 const HERO_TEXTS = [
   "Unlock Financial Clarity 💰",
   "Track Every Expense 🔍",
@@ -49,18 +51,18 @@ const HERO_TEXTS = [
 ];
 
 export default function Home() {
-  const navigate = useNavigate();
-
+  const navigate = useNavigate();  //react-router ka hook for navigation
+ 
   // hero text animation
-  const [heroIndex, setHeroIndex] = useState(0);
+  const [heroIndex, setHeroIndex] = useState(0); // herotext konsa text dikhana hai, setheroindex means update karne ka function, 
 
   // animation state for features & choose-cards
-  const [visibleFeatures, setVisibleFeatures] = useState(false);
+  const [visibleFeatures, setVisibleFeatures] = useState(false); //to control visibility of features section
   const [visibleChooseCards, setVisibleChooseCards] = useState(false);
 
   useEffect(() => {
     const heroInterval = setInterval(() => {
-      setHeroIndex((i) => (i + 1) % HERO_TEXTS.length);
+      setHeroIndex((i) => (i + 1) % HERO_TEXTS.length);           //to make text cyclic
     }, 2500);
     return () => clearInterval(heroInterval);
   }, []);
@@ -84,8 +86,7 @@ export default function Home() {
   return (
     <div className="min-h-screen flex flex-col">
      
-     
-
+    
       {/* HERO */}
       <main className="bg-gradient-to-tr from-purple-100 via-indigo-200 to-pink-100 flex-grow">
         <section className="flex flex-col items-center justify-center text-center px-6 sm:px-10 py-12 sm:py-16 min-h-[70vh]">
@@ -115,7 +116,7 @@ export default function Home() {
                   className={`p-6 sm:p-8 rounded-2xl border border-black shadow-lg bg-white/70 transition-all duration-700 cursor-pointer ${showClass}`}
                   style={{ transitionDelay: `${idx * 120}ms` }}
                 >
-                  <img src={f.img} className="w-10 sm:w-12 mx-auto mb-4" alt={f.title} />
+                  <img src={f.img} className="w-10 sm:w-12 mx-auto mb-4" alt={f.title} />  // f.img means feature image
                   <h3 className="font-semibold text-lg sm:text-xl mb-2">{f.title}</h3>
                   <p className="text-gray-600 text-sm sm:text-base">{f.desc}</p>
                 </div>
